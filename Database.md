@@ -3,7 +3,7 @@
 -- http://www.phpmyadmin.net
 --
 -- Client :  127.0.0.1
--- Généré le :  Dim 15 Mai 2016 à 21:26
+-- Généré le :  Lun 23 Mai 2016 à 11:01
 -- Version du serveur :  5.7.9
 -- Version de PHP :  5.6.16
 
@@ -59,6 +59,20 @@ CREATE TABLE IF NOT EXISTS `demandes` (
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `invitation`
+--
+
+DROP TABLE IF EXISTS `invitation`;
+CREATE TABLE IF NOT EXISTS `invitation` (
+  `ID_USER1` tinyint(4) NOT NULL,
+  `ID_USER2` tinyint(4) NOT NULL,
+  PRIMARY KEY (`ID_USER1`,`ID_USER2`),
+  KEY `fk_u2i` (`ID_USER2`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `users`
 --
 
@@ -69,7 +83,8 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `Email` (`email`)
+  UNIQUE KEY `Email` (`email`),
+  UNIQUE KEY `name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -100,6 +115,13 @@ ALTER TABLE `amis`
 ALTER TABLE `demandes`
   ADD CONSTRAINT `fk_u1d` FOREIGN KEY (`ID_USER1`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_u2d` FOREIGN KEY (`ID_USER2`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Contraintes pour la table `invitation`
+--
+ALTER TABLE `invitation`
+  ADD CONSTRAINT `fk_u1i` FOREIGN KEY (`ID_USER1`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_u2i` FOREIGN KEY (`ID_USER2`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
